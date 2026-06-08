@@ -1,5 +1,11 @@
 package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.RegionCreateDTO;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.RegionDTO;
@@ -38,6 +44,14 @@ public class RegionController {
      * GET /api/regions?page=0&size=10&sort=name,asc
      * GET /api/regions?sort=name,desc
      */
+    @Operation(summary = "Obtener todas las regiones", description = "Devuelve una lista de todas las regiones " +
+            "disponibles en el sistema.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lista de regiones recuperada exitosamente",
+                    content = @Content(mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = RegionDTO.class)))),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
     @GetMapping
     public ResponseEntity<Page<RegionDTO>> getRegions(
             @PageableDefault(size = 10, sort = "name", direction = Sort.Direction.ASC) Pageable pageable) {
@@ -59,6 +73,15 @@ public class RegionController {
      * * Ejemplo:
      * GET /api/regions/10
      */
+    @Operation(summary = "Obtener una región por ID", description = "Recupera una región " +
+            "específica según su identificador único.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Región encontrada",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = RegionDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Región no encontrada"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<RegionDetailDTO> getRegionById(@PathVariable Long id) {
 
@@ -76,6 +99,14 @@ public class RegionController {
      * Entrada: JSON (RegionCreateDTO). Salida: 201 Created + Location + RegionDTO.
      * </p>
      */
+    @Operation(summary = "Crear una nueva región", description = "Permite registrar una nueva región en la base de datos.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Región creada exitosamente",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = RegionDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos proporcionados"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
     @PostMapping
     public ResponseEntity<RegionDTO> createRegion(@Valid @RequestBody RegionCreateDTO dto) {
 
@@ -103,6 +134,14 @@ public class RegionController {
      * - 409 Conflict: código duplicado
      * - 500 Internal Server Error: error inesperado
      */
+    @Operation(summary = "Actualizar una región", description = "Permite actualizar los datos de una región existente.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Región actualizada exitosamente",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = RegionDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<RegionDTO> updateRegion(@PathVariable Long id,
                                                   @Valid @RequestBody RegionUpdateDTO dto) {
@@ -130,6 +169,12 @@ public class RegionController {
      * - 500 Internal Server Error si ocurre un error inesperado
      * </p>
      */
+    @Operation(summary = "Eliminar una región", description = "Permite eliminar una región específica de la base de datos.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Región eliminada exitosamente"),
+            @ApiResponse(responseCode = "404", description = "Región no encontrada"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
     @DeleteMapping("/{id}")
 // @PreAuthorize("hasRole('ADMIN')") //Comentado hasta que se habilite la seguridad
     public ResponseEntity<Void> deleteRegion(@PathVariable Long id) {
