@@ -1,0 +1,839 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T13:48:38.504+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T13:48:38.512+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T13:48:38.604+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-06-08T13:48:38.605+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-06-08T13:48:39.829+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T13:48:39.941+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 99 ms. Found 6 JPA repository interfaces.
+2026-06-08T13:48:40.973+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T13:48:40.996+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T13:48:40.997+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T13:48:41.059+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2451 ms
+2026-06-08T13:48:41.172+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-08T13:48:41.334+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.mariadb.jdbc.Connection@4564894c
+2026-06-08T13:48:41.337+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-08T13:48:41.526+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T13:48:41.608+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-06-08T13:48:42.332+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T13:48:42.429+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T13:48:42.452+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T13:48:44.232+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T13:48:44.248+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:48:44.362+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-08T13:48:45.464+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Entrando en el método passwordEncoder
+2026-06-08T13:48:45.468+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Saliendo del método passwordEncoder
+2026-06-08T13:48:45.479+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-08T13:48:45.773+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T13:48:45.817+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleResolver configurado con el idioma predeterminado: es
+2026-06-08T13:48:45.819+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor configurado con el parámetro 'lang'
+2026-06-08T13:48:45.903+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T13:48:46.344+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor registrado en el InterceptorRegistry
+2026-06-08T13:48:47.054+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T13:48:47.065+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 9.251 seconds (process running for 10.327)
+2026-06-08T13:54:48.932+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 71 class path changes (0 additions, 71 deletions, 0 modifications)
+2026-06-08T13:54:48.944+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T13:54:49.027+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T13:54:49.036+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:49.043+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-08T13:54:49.122+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T13:54:49.442+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T13:54:49.443+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T13:54:50.027+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T13:54:50.038+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 0 JPA repository interfaces.
+2026-06-08T13:54:50.292+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T13:54:50.294+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T13:54:50.297+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T13:54:50.364+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 915 ms
+2026-06-08T13:54:50.420+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-06-08T13:54:50.431+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.mariadb.jdbc.Connection@3f986ff0
+2026-06-08T13:54:50.432+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-06-08T13:54:50.491+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T13:54:50.554+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T13:54:50.564+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T13:54:50.569+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T13:54:50.604+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T13:54:50.606+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:50.670+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T13:54:50.796+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T13:54:50.873+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f2124bde-ef57-4025-8da8-1344c0922acb
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-06-08T13:54:50.935+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-08T13:54:51.213+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T13:54:51.223+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 1.942 seconds (process running for 374.486)
+2026-06-08T13:54:51.239+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ServletWebSecurityAutoConfiguration.SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   UserDetailsServiceAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.authentication.AuthenticationManager' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - AnyNestedCondition 1 matched 2 did not; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.PasswordConfigured @ConditionalOnProperty (spring.security.user.password) did not find property 'spring.security.user.password'; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.NameConfigured @ConditionalOnProperty (spring.security.user.name) did not find property 'spring.security.user.name'; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.MissingAlternative @ConditionalOnMissingClass did not find unwanted classes 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository', 'org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector', 'org.springframework.security.saml2.provider.service.registration.RelyingPartyRegistrationRepository' (MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured)
+      - @ConditionalOnMissingBean (types: org.springframework.security.authentication.AuthenticationManager,org.springframework.security.authentication.AuthenticationProvider,org.springframework.security.core.userdetails.UserDetailsService,org.springframework.security.authentication.AuthenticationManagerResolver,org.springframework.security.oauth2.jwt.JwtDecoder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver matched:
+      - @ConditionalOnMissingBean (names: localeResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-06-08T13:54:52.314+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 1 deletion, 0 modifications)
+2026-06-08T13:54:52.318+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-5] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T13:54:52.399+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T13:54:52.409+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-5] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:52.411+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-06-08T13:54:52.549+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T13:54:52.800+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T13:54:52.800+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T13:54:53.522+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T13:54:53.532+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 0 JPA repository interfaces.
+2026-06-08T13:54:53.872+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T13:54:53.874+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T13:54:53.874+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T13:54:53.923+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1118 ms
+2026-06-08T13:54:53.984+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-06-08T13:54:54.006+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.mariadb.jdbc.Connection@543df82f
+2026-06-08T13:54:54.007+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-06-08T13:54:54.090+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T13:54:54.182+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T13:54:54.197+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T13:54:54.202+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T13:54:54.241+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T13:54:54.243+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:54.315+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T13:54:54.481+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T13:54:54.577+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 18b90496-d36f-4caf-91c2-b531c7417f8a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-06-08T13:54:54.610+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-08T13:54:54.862+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T13:54:54.868+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 2.165 seconds (process running for 378.131)
+2026-06-08T13:54:54.871+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-06-08T13:54:57.053+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 72 class path changes (72 additions, 0 deletions, 0 modifications)
+2026-06-08T13:54:57.057+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-9] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T13:54:57.097+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T13:54:57.099+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-9] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:57.101+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-9] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-06-08T13:54:57.115+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [       Thread-9] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T13:54:57.323+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T13:54:57.324+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T13:54:57.960+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T13:54:58.054+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 6 JPA repository interfaces.
+2026-06-08T13:54:58.704+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T13:54:58.707+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T13:54:58.708+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T13:54:58.773+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1445 ms
+2026-06-08T13:54:58.917+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-06-08T13:54:58.930+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.mariadb.jdbc.Connection@65e2032f
+2026-06-08T13:54:58.931+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-06-08T13:54:59.054+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T13:54:59.213+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T13:54:59.229+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T13:54:59.249+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T13:54:59.577+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T13:54:59.579+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:54:59.852+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Entrando en el método passwordEncoder
+2026-06-08T13:54:59.854+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Saliendo del método passwordEncoder
+2026-06-08T13:54:59.857+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-08T13:55:00.184+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T13:55:00.210+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleResolver configurado con el idioma predeterminado: es
+2026-06-08T13:55:00.212+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor configurado con el parámetro 'lang'
+2026-06-08T13:55:00.270+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T13:55:00.575+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor registrado en el InterceptorRegistry
+2026-06-08T13:55:00.914+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T13:55:00.920+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 3.669 seconds (process running for 384.183)
+2026-06-08T13:55:00.923+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+    None
+
+
+Negative matches:
+-----------------
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) found beans named springSecurityFilterChain (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+
+   ServletWebSecurityAutoConfiguration.SecurityFilterChainConfiguration:
+      Did not match:
+         - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' securityFilterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   UserDetailsServiceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.security.authentication.AuthenticationManager,org.springframework.security.authentication.AuthenticationProvider,org.springframework.security.core.userdetails.UserDetailsService,org.springframework.security.authentication.AuthenticationManagerResolver,org.springframework.security.oauth2.jwt.JwtDecoder; SearchStrategy: all) found beans of type 'org.springframework.security.authentication.AuthenticationManager' authenticationManager and found beans of type 'org.springframework.security.core.userdetails.UserDetailsService' customUserDetailsService (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.authentication.AuthenticationManager' (OnClassCondition)
+         - found 'session' scope (OnWebApplicationCondition)
+         - AnyNestedCondition 1 matched 2 did not; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.PasswordConfigured @ConditionalOnProperty (spring.security.user.password) did not find property 'spring.security.user.password'; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.NameConfigured @ConditionalOnProperty (spring.security.user.name) did not find property 'spring.security.user.name'; NestedCondition on MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured.MissingAlternative @ConditionalOnMissingClass did not find unwanted classes 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository', 'org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector', 'org.springframework.security.saml2.provider.service.registration.RelyingPartyRegistrationRepository' (MissingAlternativeUserDetailsManagerOrUserPropertiesConfigured)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (names: localeResolver; SearchStrategy: all) found beans named localeResolver (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-06-08T13:55:10.877+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-06-08T13:55:10.880+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-13] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T13:55:10.916+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T13:55:10.919+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-13] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:55:10.921+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-13] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-06-08T13:55:10.935+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-13] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T13:55:11.098+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T13:55:11.099+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T13:55:11.513+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T13:55:11.564+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 6 JPA repository interfaces.
+2026-06-08T13:55:11.799+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T13:55:11.801+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T13:55:11.801+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T13:55:11.839+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 737 ms
+2026-06-08T13:55:11.897+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-06-08T13:55:11.908+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.mariadb.jdbc.Connection@4b3727af
+2026-06-08T13:55:11.909+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-06-08T13:55:11.969+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T13:55:12.053+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T13:55:12.061+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T13:55:12.064+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T13:55:12.292+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T13:55:12.294+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T13:55:12.473+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Entrando en el método passwordEncoder
+2026-06-08T13:55:12.476+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Saliendo del método passwordEncoder
+2026-06-08T13:55:12.477+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-08T13:55:12.674+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T13:55:12.694+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleResolver configurado con el idioma predeterminado: es
+2026-06-08T13:55:12.696+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor configurado con el parámetro 'lang'
+2026-06-08T13:55:12.730+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T13:55:12.940+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor registrado en el InterceptorRegistry
+2026-06-08T13:55:13.145+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T13:55:13.148+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 2.112 seconds (process running for 396.411)
+2026-06-08T13:55:13.150+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-06-08T14:37:18.638+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 1 deletion, 1 modification)
+2026-06-08T14:37:18.640+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-17] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T14:37:18.672+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T14:37:18.677+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-17] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:37:18.678+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-17] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-06-08T14:37:18.695+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-17] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T14:37:18.866+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T14:37:18.867+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T14:37:19.399+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T14:37:19.446+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 6 JPA repository interfaces.
+2026-06-08T14:37:19.766+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T14:37:19.769+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T14:37:19.770+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T14:37:19.800+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 928 ms
+2026-06-08T14:37:19.812+02:00 ERROR 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.BeanCreationException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes\org\iesalixar\daw2\franciscorodriguezpires\dwese2526_ticket_logger_api_franciscorodriguezpires\filters\JwtAuthenticationFilter.class]: Post-processing of merged bean definition failed
+2026-06-08T14:37:19.813+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-06-08T14:37:19.815+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-06-08T14:37:19.819+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-08T14:37:19.844+02:00 ERROR 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:615) ~[spring-context-7.0.7.jar:7.0.7]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.main(Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.6.jar:4.0.6]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:408) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:166) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	... 11 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtAuthenticationFilter' defined in file [F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes\org\iesalixar\daw2\franciscorodriguezpires\dwese2526_ticket_logger_api_franciscorodriguezpires\filters\JwtAuthenticationFilter.class]: Post-processing of merged bean definition failed
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:580) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4416) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:148) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:780) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:148) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:410) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:864) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:435) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	... 16 common frames omitted
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.filters.JwtAuthenticationFilter] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@29627fc0]
+	at org.springframework.util.ReflectionUtils.getDeclaredFields(ReflectionUtils.java:756) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.util.ReflectionUtils.doWithLocalFields(ReflectionUtils.java:689) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.buildPersistenceMetadata(PersistenceAnnotationBeanPostProcessor.java:430) ~[spring-orm-7.0.7.jar:7.0.7]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.findPersistenceMetadata(PersistenceAnnotationBeanPostProcessor.java:411) ~[spring-orm-7.0.7.jar:7.0.7]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.findInjectionMetadata(PersistenceAnnotationBeanPostProcessor.java:370) ~[spring-orm-7.0.7.jar:7.0.7]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.postProcessMergedBeanDefinition(PersistenceAnnotationBeanPostProcessor.java:347) ~[spring-orm-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyMergedBeanDefinitionPostProcessors(AbstractAutowireCapableBeanFactory.java:1114) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:577) ~[spring-beans-7.0.7.jar:7.0.7]
+	... 52 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: org/iesalixar/daw2/franciscorodriguezpires/dwese2526_ticket_logger_api_franciscorodriguezpires/utils/JwtUtil
+	at java.base/java.lang.Class.getDeclaredFields0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:3545) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredFields(Class.java:2601) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredFields(ReflectionUtils.java:751) ~[spring-core-7.0.7.jar:7.0.7]
+	... 59 common frames omitted
+Caused by: java.lang.ClassNotFoundException: org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.utils.JwtUtil
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:578) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:557) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:123) ~[spring-boot-devtools-4.0.6.jar:4.0.6]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528) ~[na:na]
+	... 63 common frames omitted
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T14:37:21.467+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T14:37:21.469+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T14:37:22.089+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T14:37:22.144+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 6 JPA repository interfaces.
+2026-06-08T14:37:22.451+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T14:37:22.458+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T14:37:22.459+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T14:37:22.499+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1027 ms
+2026-06-08T14:37:22.519+02:00 ERROR 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter': Unsatisfied dependency expressed through field 'jwtUtil': Error creating bean with name 'jwtUtil': Unsatisfied dependency expressed through field 'jwtKeyPair': Error creating bean with name 'keyConfig': Injection of autowired dependencies failed
+2026-06-08T14:37:22.522+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-06-08T14:37:22.526+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-06-08T14:37:22.529+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-08T14:37:22.536+02:00 ERROR 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:615) ~[spring-context-7.0.7.jar:7.0.7]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.main(Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.6.jar:4.0.6]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:408) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:166) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	... 11 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter': Unsatisfied dependency expressed through field 'jwtUtil': Error creating bean with name 'jwtUtil': Unsatisfied dependency expressed through field 'jwtKeyPair': Error creating bean with name 'keyConfig': Injection of autowired dependencies failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:767) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:748) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4416) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:148) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:780) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:148) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:410) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:864) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:435) ~[tomcat-embed-core-11.0.21.jar:11.0.21]
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.0.6.jar:4.0.6]
+	... 16 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtUtil': Unsatisfied dependency expressed through field 'jwtKeyPair': Error creating bean with name 'keyConfig': Injection of autowired dependencies failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:767) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:748) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:764) ~[spring-beans-7.0.7.jar:7.0.7]
+	... 57 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'keyConfig': Injection of autowired dependencies failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:499) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:413) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:764) ~[spring-beans-7.0.7.jar:7.0.7]
+	... 71 common frames omitted
+Caused by: org.springframework.util.PlaceholderResolutionException: Could not resolve placeholder 'jwt.keystore.path' in value "${jwt.keystore.path}"
+	at org.springframework.util.PlaceholderResolutionException.withValue(PlaceholderResolutionException.java:81) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.util.PlaceholderParser$ParsedValue.resolve(PlaceholderParser.java:296) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.util.PlaceholderParser.replacePlaceholders(PlaceholderParser.java:129) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:96) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:286) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.core.env.AbstractPropertyResolver.resolveRequiredPlaceholders(AbstractPropertyResolver.java:257) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.context.support.PropertySourcesPlaceholderConfigurer.lambda$processProperties$0(PropertySourcesPlaceholderConfigurer.java:184) ~[spring-context-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.resolveEmbeddedValue(AbstractBeanFactory.java:959) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1672) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:764) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:748) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493) ~[spring-beans-7.0.7.jar:7.0.7]
+	... 91 common frames omitted
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T14:38:51.331+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T14:38:51.332+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T14:38:51.705+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T14:38:51.716+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 0 JPA repository interfaces.
+2026-06-08T14:38:51.922+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T14:38:51.924+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T14:38:51.925+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T14:38:51.965+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 630 ms
+2026-06-08T14:38:52.049+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-06-08T14:38:52.076+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection org.mariadb.jdbc.Connection@165322b8
+2026-06-08T14:38:52.079+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-06-08T14:38:52.145+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T14:38:52.216+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T14:38:52.226+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T14:38:52.231+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T14:38:52.265+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T14:38:52.267+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:38:52.307+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationController': Lookup method resolution failed
+2026-06-08T14:38:52.307+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:38:52.308+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-06-08T14:38:52.330+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-06-08T14:38:52.331+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-06-08T14:38:52.335+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-08T14:38:52.339+02:00 ERROR 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationController': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:482) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:352) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1321) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1218) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1218) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1184) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1121) ~[spring-beans-7.0.7.jar:7.0.7]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:994) ~[spring-context-7.0.7.jar:7.0.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.7.jar:7.0.7]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.6.jar:4.0.6]
+	at org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.main(Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.6.jar:4.0.6]
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.controllers.AuthenticationController] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@58501054]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320) ~[spring-core-7.0.7.jar:7.0.7]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:460) ~[spring-beans-7.0.7.jar:7.0.7]
+	... 24 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: org/iesalixar/daw2/franciscorodriguezpires/dwese2526_ticket_logger_api_franciscorodriguezpires/dtos/AuthRequestDTO
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465) ~[spring-core-7.0.7.jar:7.0.7]
+	... 26 common frames omitted
+Caused by: java.lang.ClassNotFoundException: org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.AuthRequestDTO
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:578) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:557) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:123) ~[spring-boot-devtools-4.0.6.jar:4.0.6]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528) ~[na:na]
+	... 30 common frames omitted
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T14:38:56.843+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T14:38:56.843+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T14:38:57.208+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T14:38:57.251+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 6 JPA repository interfaces.
+2026-06-08T14:38:57.515+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T14:38:57.518+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T14:38:57.518+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T14:38:57.561+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 716 ms
+2026-06-08T14:38:57.842+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-06-08T14:38:57.853+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection org.mariadb.jdbc.Connection@75376596
+2026-06-08T14:38:57.854+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-06-08T14:38:57.906+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T14:38:57.989+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T14:38:57.995+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T14:38:57.999+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T14:38:58.247+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T14:38:58.250+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:38:58.539+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Entrando en el método passwordEncoder
+2026-06-08T14:38:58.540+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Saliendo del método passwordEncoder
+2026-06-08T14:38:58.544+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-08T14:38:58.907+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T14:38:58.985+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleResolver configurado con el idioma predeterminado: es
+2026-06-08T14:38:58.996+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor configurado con el parámetro 'lang'
+2026-06-08T14:38:59.089+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T14:38:59.540+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor registrado en el InterceptorRegistry
+2026-06-08T14:38:59.850+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T14:38:59.855+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 3.049 seconds (process running for 3023.117)
+2026-06-08T14:38:59.856+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-06-08T14:39:03.462+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-06-08T14:39:03.469+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-21] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-08T14:39:03.514+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-06-08T14:39:03.517+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-21] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:39:03.518+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-21] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-06-08T14:39:03.531+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [      Thread-21] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-08T14:39:03.714+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Starting Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication using Java 23.0.1 with PID 47272 (F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires\target\classes started by fr4nc in F:\Clase DAW2\intelij\dwese2526-ticket-logger-api-franciscorodriguezpires)
+2026-06-08T14:39:03.714+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-08T14:39:04.131+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-08T14:39:04.180+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 6 JPA repository interfaces.
+2026-06-08T14:39:04.455+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-08T14:39:04.457+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-08T14:39:04.457+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-08T14:39:04.490+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 772 ms
+2026-06-08T14:39:04.658+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-06-08T14:39:04.671+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection org.mariadb.jdbc.Connection@17625cc4
+2026-06-08T14:39:04.672+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-06-08T14:39:04.729+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-08T14:39:04.828+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-08T14:39:04.836+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-08T14:39:04.840+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost:3307/ticket-logger?user=fran&password=***]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 12.2.2
+	Default catalog/schema: ticket-logger/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-08T14:39:05.092+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-08T14:39:05.096+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-08T14:39:05.283+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Entrando en el método passwordEncoder
+2026-06-08T14:39:05.285+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.SecurityConfig          : Saliendo del método passwordEncoder
+2026-06-08T14:39:05.288+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-08T14:39:05.482+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-06-08T14:39:05.500+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleResolver configurado con el idioma predeterminado: es
+2026-06-08T14:39:05.502+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor configurado con el parámetro 'lang'
+2026-06-08T14:39:05.531+02:00  WARN 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-08T14:39:05.737+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.i.d.f.d.config.LocaleConfig            : LocaleChangeInterceptor registrado en el InterceptorRegistry
+2026-06-08T14:39:05.946+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-08T14:39:05.950+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] gerApiFranciscorodriguezpiresApplication : Started Dwese2526TicketLoggerApiFranciscorodriguezpiresApplication in 2.296 seconds (process running for 3029.212)
+2026-06-08T14:39:05.951+02:00  INFO 47272 --- [dwese2526-ticket-logger-api-franciscorodriguezpires] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
