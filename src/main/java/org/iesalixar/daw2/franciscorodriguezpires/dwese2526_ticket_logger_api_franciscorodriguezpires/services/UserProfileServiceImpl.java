@@ -1,7 +1,8 @@
 package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.services;
 
 import jakarta.transaction.Transactional;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfileFormDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfileDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfilePatchDTO;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.entities.User;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.entities.UserProfile;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.exceptions.InvalidFileException;
@@ -21,7 +22,7 @@ import java.util.Optional;
 @Transactional
 public class UserProfileServiceImpl implements UserProfileServices {
 
-    private static final Logger logger = (Logger) LoggerFactory.getLogger(UserProfileServiceImpl.class);
+    private static final Logger logger = LoggerFactory.getLogger(UserProfileServiceImpl.class);
 
     private static final long MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024;
 
@@ -35,7 +36,7 @@ public class UserProfileServiceImpl implements UserProfileServices {
     private FileStorageService fileStorageService;
 
     @Override
-    public UserProfileFormDTO getFormByEmail(String email) {
+    public UserProfileDTO getFormByEmail(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("user", "email", email));
 
@@ -45,37 +46,72 @@ public class UserProfileServiceImpl implements UserProfileServices {
         return UserProfileMapper.toFormDto(user, profile);
     }
 
+    /**
+     * Aplica un PATCH al perfil del usuario autenticado:
+     * solo actualiza los campos que vengan en el DTO (no-nulos) y, opcionalmente,
+     * sustituye la imagen de perfil si se adjunta un fichero.
+     *
+     * @param email            email del usuario autenticado (Principal)
+     * @param patchDto         datos parciales del perfil (campos nulos => no se modifican)
+     * @param profileImageFile imagen opcional (si viene, se valida y se reemplaza)
+     * @throws ResourceNotFoundException si no existe el usuario (por email)
+     * @throws InvalidFileException     si la imagen no cumple validaciones o no se puede guardar
+     */
     @Override
-    public void updateProfile(String email, UserProfileFormDTO profileDto, MultipartFile profileImageFile) {
-        logger.info("Actualizando perfil para email={}", email);
+    @Transactional
+    public void updateProfile(String email, UserProfilePatchDTO patchDto, MultipartFile profileImageFile) {
+        logger.info("Parchando perfil para email={}", email);
 
-        // 1) Comprobar que existe el User
+
+        // 1) Fuente de verdad: user por email (NO confiar en userId/email del cliente)
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("user", "email", email));
+
+
         Long userId = user.getId();
 
-        // 2) Cargar perfil (puede no existir)
-        UserProfile profile = userProfileRepository.findByUserId(userId).orElse(null);
-        boolean isNew = (profile == null);
 
-        if (profileDto.getProfileImage() != null && profileDto.getProfileImage().isBlank()) {
-            profileDto.setProfileImage(null);
+        // 2) Cargar perfil; si no existe, crearlo (PATCH upsert)
+        UserProfile profile = userProfileRepository.findByUserId(userId)
+                .orElseGet(() -> {
+                    UserProfile p = new UserProfile();
+                    p.setUser(user);
+                    return p;
+                });
+
+
+        // 3) Merge de campos: solo tocar si vienen (no-null)
+        if (patchDto.getFirstName() != null) {
+            profile.setFirstName(patchDto.getFirstName());
+        }
+        if (patchDto.getLastName() != null) {
+            profile.setLastName(patchDto.getLastName());
+        }
+        if (patchDto.getPhoneNumber() != null) {
+            profile.setPhoneNumber(patchDto.getPhoneNumber());
+        }
+        if (patchDto.getBio() != null) {
+            profile.setBio(patchDto.getBio());
+        }
+        if (patchDto.getLocale() != null) {
+            profile.setLocale(patchDto.getLocale());
         }
 
-        if (profile != null && profileDto.getProfileImage() == null) {
-            profileDto.setProfileImage(profile.getProfileImage());
-        }
 
-        // 3) Si hay imagen nueva, validar + guardar + borrar anterior
+        // 4) Imagen: validar + guardar nueva + borrar anterior
         if (profileImageFile != null && !profileImageFile.isEmpty()) {
-            // Validaciones semánticas (lanzan InvalidFileException)
+
+
+            // Validaciones semánticas (lanza InvalidFileException si algo no cuadra)
             validateProfileImage(profileImageFile);
 
-            String oldImagePath = profileDto.getProfileImage();
+
+            // OJO: la ruta anterior está en la ENTIDAD, no en el DTO de entrada
+            String oldImagePath = profile.getProfileImage();
+
 
             String newImageWebPath = fileStorageService.saveFile(profileImageFile);
             if (newImageWebPath == null || newImageWebPath.isBlank()) {
-                // Se lanza la excepción (resource, field, value, detail)
                 throw new InvalidFileException(
                         "userProfile",
                         "profileImageFile",
@@ -84,28 +120,21 @@ public class UserProfileServiceImpl implements UserProfileServices {
                 );
             }
 
-            profileDto.setProfileImage(newImageWebPath);
 
-            // Borrar anterior si existía
-            if (oldImagePath != null && !oldImagePath.isBlank()) {
+            profile.setProfileImage(newImageWebPath);
+
+
+            // Borrar anterior si existía y es distinta (evitas borrarte a ti mismo si reusas nombre)
+            if (oldImagePath != null && !oldImagePath.isBlank() && !oldImagePath.equals(newImageWebPath)) {
                 fileStorageService.deleteFile(oldImagePath);
             }
         }
 
-        // 4) Crear o actualizar entidad de perfil
-        if (isNew) {
-            profile = UserProfileMapper.toNewEntity(profileDto, user);
-        } else {
-            UserProfileMapper.copyToExistingEntity(profileDto, profile);
-            profile.setUser(user);
-        }
 
-        profile.setUser(user);
-        user.setProfile(profile);
-
-        // 5) Persistir
+        // 5) Persistir (save sirve tanto para nuevo como existente)
         userProfileRepository.save(profile);
     }
+
 
     private void validateProfileImage(MultipartFile file) {
         String contentType = file.getContentType();

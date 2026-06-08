@@ -1,125 +1,67 @@
 package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.controllers;
 
 import jakarta.validation.Valid;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfileFormDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.exceptions.InvalidFileException;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.exceptions.ResourceNotFoundException;
+import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfileDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.dtos.UserProfilePatchDTO;
 import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_ticket_logger_api_franciscorodriguezpires.services.UserProfileServices;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
-import java.util.Locale;
 
 /**
- * Controlador para la funcionalidad de perfil de usuario ("Mi perfil").
- *
- * No es un CRUD clásico, sino un único formulario que permite crear o
- * actualizar el perfil del usuario.
+ * Controlador para la funcionalidad de perfil de usuario ("Mi perfil") adaptado a API REST.
  */
-@Controller
-@RequestMapping("/profile")
+@RestController
+@RequestMapping("/api/profile")
+@Validated
 public class UserProfileController {
 
     private static final Logger logger = LoggerFactory.getLogger(UserProfileController.class);
 
     @Autowired
-    private MessageSource messageSource;
-
-    @Autowired
     private UserProfileServices userProfileServices;
 
+    /**
+     * Paso 2 y 3 (del controlador): Obtener los datos del perfil actual.
+     * En lugar de pintar un formulario, mandamos el JSON con los datos actuales.
+     */
+    @GetMapping
+    public ResponseEntity<UserProfileDTO> getMyProfile(Principal principal) {
+        String email = principal.getName();
+        logger.info("Obteniendo perfil para email={}", email);
+
+        // Buscas el perfil usando el email del usuario autenticado
+        UserProfileDTO profileDto = userProfileServices.getFormByEmail(email);
+
+        // Devolvemos el DTO con un estado HTTP 200 OK
+        return ResponseEntity.ok(profileDto);
+    }
 
     /**
-     * Muestra el formulario de perfil para el usuario indicado.
-     * Si el perfil no existe, se mostrarán los campos vacíos (alta).
-     * Si existe, se precargarán los datos (edición).
-     *
-     * @param model  Modelo para pasar datos a la vista.
-     * @param locale Locale actual para mensajes traducidos.
-     * @return Plantilla Thymeleaf del formulario de perfil.
+     * Paso 4: Método de actualización parcial cambiado a PATCH.
+     * * - @PatchMapping: Especifica que es una actualización parcial.
+     * - consumes = MediaType.MULTIPART_FORM_DATA_VALUE: Obligatorio para poder recibir la imagen binaria junto al texto.
+     * - patchMyProfile: Es el nuevo nombre asignado al método.
      */
-    @GetMapping("/edit")
-    public String showProfileForm(Model model, Locale locale, Principal principal) {
+    @PatchMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<UserProfileDTO> patchMyProfile(
+            Principal principal,
+            @Valid @ModelAttribute UserProfilePatchDTO profilePatchDto,
+            @RequestPart(value = "profileImageFile", required = false) MultipartFile profileImageFile
+    ) {
         String email = principal.getName();
-        logger.info("Mostrando formulario de perfil para el usuario fijo {}", email);
+        logger.info("Actualizando parcialmente el perfil para email={}", email);
 
-        try {
-            UserProfileFormDTO formDTO = userProfileServices.getFormByEmail(email);
-            model.addAttribute("userProfileForm", formDTO);
-            return "views/user-profile/user-profile-form";
-        } catch (ResourceNotFoundException ex) {
-            logger.warn("no se encontró el usuario para cargar el perfil: {}", ex.getMessage());
-            String errorMessage = messageSource.getMessage("msg.user-controller.edit.notfound", null, locale);
-            model.addAttribute("errorMessage", errorMessage);
-            return "views/user-profile/user-profile-form";
-        } catch (Exception ex) {
-            logger.error("Error inesperado cargando el formulario de perfil: {}", ex.getMessage(), ex);
-            String errorMessage = messageSource.getMessage("msg.userProfile.error", null, locale);
-            model.addAttribute("errorMessage", errorMessage);
-            return "views/user-profile/user-profile-form";
-        }
+        userProfileServices.updateProfile(email, profilePatchDto, profileImageFile);
+        UserProfileDTO updatedProfile = userProfileServices.getFormByEmail(email);
+
+        return ResponseEntity.ok(updatedProfile);
     }
-
-    @PostMapping("/update")
-    public String updateProfile(@Valid @ModelAttribute("userProfileForm") UserProfileFormDTO profileDto,
-                                BindingResult result,
-                                @RequestParam(value = "profileImageFile", required = false) MultipartFile profileImageFile,
-                                Model model,
-                                RedirectAttributes redirectAttributes,
-                                Locale locale,
-                                Principal principal) {
-
-            String email = principal.getName();
-            logger.info("Actualizando perfil para email={}", email);
-
-            // 1) Si hay errores de Bean Validation, volvemos a la vista (sin redirect)
-            if (result.hasErrors()) {
-                logger.warn("Errores de validación en el formulario de perfil para email={}", email);
-                model.addAttribute("userProfileForm", profileDto);
-                return "views/user-profile/user-profile-form";
-            }
-
-            try {
-                // 2) Delegar lógica de negocio en el service
-                userProfileServices.updateProfile(email, profileDto, profileImageFile);
-
-                // 3) Mensaje de éxito
-                String successMessage = messageSource.getMessage("msg.userProfile.success", null, locale);
-                redirectAttributes.addFlashAttribute("successMessage", successMessage);
-
-            } catch (ResourceNotFoundException ex) {
-                logger.warn("No se pudo actualizar el perfil porque falta un recurso: {}",
-                        ex.getMessage());
-                String errorMessage = messageSource.getMessage(
-                        "msg.user-controller.edit.notfound", null, locale);
-                redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-
-            } catch (InvalidFileException ex) {
-                logger.warn("Imagen de perfil inválida: {}", ex.getMessage());
-                // Puedes reutilizar tus keys existentes o crear una genérica.
-                // Aquí pongo una genérica para no duplicar lógica de tipo/tamaño en el controller.
-                String errorMessage = messageSource.getMessage(
-                        "msg.userProfile.image.invalid", null, locale);
-                redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-
-            } catch (Exception ex) {
-                logger.error("Error inesperado actualizando el perfil: {}", ex.getMessage(), ex);
-                String errorMessage = messageSource.getMessage(
-                        "msg.userProfile.error", null, locale);
-                redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-            }
-
-            // 4) Redirect siempre al formulario (patrón PRG)
-            return "redirect:/profile/edit";
-    }
-
 }
